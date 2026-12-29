@@ -20,6 +20,7 @@ from vendidos import Vendidos
 import fechados
 from nomes import chave_modelo, tipo_modelo
 from telegram_bot import Bot
+from fontes_pa_pi import coletar_leilo, monitores_pa_pi
 
 ROOT = Path(__file__).parent
 CFG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
@@ -1464,6 +1465,9 @@ SO_MOTO = re.compile(r"^(?:yamaha|bajaj|jtz|haojue|shineray|traxx|wuyang|dafra|k
 
 
 def passa_filtro(l):
+    ufs = CFG.get("ufs") or []
+    if ufs and (l.get("uf") or "").upper() not in ufs:
+        return False   # radar PA/PI: só pátio no Pará/Piauí
     if SO_MOTO.search(norm(l.get("titulo"))):
         return False
     texto = norm(" ".join(str(l.get(k) or "") for k in ("titulo", "condicao_txt", "descricao", "dano", "tipo_perda", "obs")))
@@ -1529,7 +1533,8 @@ def main():
                          ("copart", lambda: coletar_copart(ctx, db)),
                          ("vip", lambda: coletar_vip(ctx, db)),
                          ("sold", lambda: coletar_sold(ctx, db)),
-                         ("palacio", lambda: coletar_palacio(ctx, db))):
+                         ("palacio", lambda: coletar_palacio(ctx, db)),
+                         ("leilo", lambda: coletar_leilo(lote_base, CFG, tuple(CFG.get("ufs") or ("PA", "PI"))))):
             if not na_hora(nome):
                 continue
             try:
@@ -1594,6 +1599,13 @@ def main():
         browser.close()
 
     palacio_resultados(db)
+    for linha in monitores_pa_pi():
+        print(linha)
+    ufs = CFG.get("ufs") or []
+    if ufs:   # base herdada do radar nacional: fora do PA/PI sai do painel
+        for r in db.values():
+            if (r.get("uf") or "").upper() not in ufs:
+                r["fora_filtro"] = True
 
     # vendidos confirmados pelo site (Sodré)
     nv = sum(vend.registrar(l, l.get("lance"), "vendido (Sodré)", (l.get("data_leilao") or HOJE)[:10], "alta", "Vendido") for l in SODRE_VENDIDOS)

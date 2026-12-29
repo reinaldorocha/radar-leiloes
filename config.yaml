@@ -1,22 +1,29 @@
 # Nome que aparece no painel (dá para trocar aqui a qualquer momento)
-marca: "Olho no Lote"
+marca: "Radar de Leilões PA/PI"
+
+# ===== RADAR PA/PI (fork do Reinaldo) =====
+# Só lotes com pátio nestas UFs entram no painel. Fontes novas em fontes_pa_pi.py:
+# Leilo (Benevides/PA) coleta lotes; Norte/Coliseum/Pacto são monitores de
+# agenda por enquanto; Érico Soares entra pela VIP (DETRAN-PI).
+ufs: [PA, PI]
+leilo_paginas: 6
 
 # ===== RADAR DE LEILÕES — CRITÉRIOS =====
 # Edite à vontade: o robô relê este arquivo a cada execução.
 
 # Faixa de valor (lance atual ou lance inicial), em R$
 lance_min: 0
-lance_max: 40000
+lance_max: 120000
 
 # Lotes SEM lance ainda (comum na Copart): entram se o valor de referência
 # do site (FIPE/avaliação) for até este valor. 0 = mostrar todos sem lance.
-referencia_max_sem_lance: 80000
+referencia_max_sem_lance: 150000
 
 # Copart: mostrar também carros recém-chegados, ainda sem data, avaliação ou classificação (são milhares)
 copart_incluir_sem_data: false
 
 # Ano-modelo mínimo
-ano_min: 2008
+ano_min: 2010
 
 # Palavras que DESCARTAM o lote se aparecerem no título, condição ou descrição
 excluir:
@@ -57,12 +64,12 @@ custos:
   comissao_pct: 5            # comissão do leiloeiro sobre o lance
   patio_padrao: 1500         # usado quando o site não informa o depósito/pátio
   patio_por_site: {copart: 880, freitas: 2350, sodre_santoro: 2350}   # valor mais comum de cada um, quando o lote não informa
-  documentacao: 1200         # transferência, vistoria, despachante
-  frete_por_regiao:          # trazer o carro até SP (guincho/cegonha)
-    SP: 600
-    sudeste_sul: 1800
-    centro_oeste: 2800
-    nordeste_norte: 4500
+  documentacao: 1000         # transferência, vistoria, despachante
+  frete_por_regiao:          # trazer o carro até Teresina/PI (guincho/cegonha)
+    SP: 4500
+    sudeste_sul: 4500
+    centro_oeste: 3500
+    nordeste_norte: 800
   # reforma estimada em % do valor FIPE, [mínimo, máximo], por condição
   reforma_pct_fipe:
     sem_sinistro: [1, 4]

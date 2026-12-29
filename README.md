@@ -1,11 +1,34 @@
-# Olho no Lote (antes Pátio, Radar de Leilões e Dou-lhe)
+# Radar de Leilões PA/PI (fork do Reinaldo)
+
+Fork do [domingzz/radar-leiloes](https://github.com/domingzz/radar-leiloes) ajustado para
+carros com pátio no **Pará e no Piauí** (`ufs: [PA, PI]` no `config.yaml`), frete calculado
+até Teresina/PI e fontes regionais em `fontes_pa_pi.py`:
+
+- **Leilo** (Benevides/PA): coleta lotes de carro, sem login; a Leilo não tem pátio no PI.
+- **VIP Leilões**: já coletava; o Érico Soares entra por ela nos certames do DETRAN-PI.
+- **Norte Leilões, Coliseum e Pacto**: monitores de agenda/cabeçalho por enquanto
+  (Norte carrega lotes via JavaScript e responde 403 ao robô; Pacto hoje com pátio
+  em São José dos Pinhais/PR; Coliseum sem leilão PA/PI na agenda em 29/12/2026).
+- Suzana Carvalho (só leilões passados) e Dalton Leal (sem lotes legíveis) fora por enquanto.
+
+Publicação automática igual ao original: o workflow *Robo de leiloes* roda em cadeia
+(~30 min de dia), commita `data/` e `docs/` e o painel sai pelo GitHub Pages.
+Em fork, o GitHub deixa os workflows agendados desligados: ligar em
+**Actions → Robo de leiloes → Enable workflow** e conferir **Settings → Pages**
+publicando da pasta `docs/` da branch `main`.
+
+Painel: https://reinaldorocha.github.io/radar-leiloes/
+
+---
+
+# Olho no Lote (original)
 
 Nome da marca: `marca` em `config.yaml`. Páginas: `painel_template.html` e `marca_template.html` (as de `docs/` são geradas).
 Nomes padronizados dos carros: `nomes.py`.
 
 Robô que lê **Sodré Santoro, Freitas, Copart, VIP Leilões, Sold e Palácio dos Leilões** de hora em hora (07h17 às 22h17) e publica um painel com os carros dentro da sua faixa de valor.
 
-Painel: https://domingzz.github.io/radar-leiloes/
+Painel original: https://domingzz.github.io/radar-leiloes/
 
 ## O que aparece em cada lote
 Fotos em boa resolução (galeria + tela cheia), marca/modelo/versão, ano fab/mod, km, cor, combustível, condição (sem sinistro, pequena/média monta), dano, lance atual ou inicial, valor de referência (Copart), **status** (lances abertos, ao vivo, aguardando data, encerrado), **data e hora do leilão** com contagem regressiva, **local do pátio**, comitente, taxas e histórico dos lances vistos.
