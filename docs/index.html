@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Olho no Lote: por quanto os carros fecham em leilão</title>
+<title>Radar de Leilões PA/PI: por quanto os carros fecham em leilão</title>
 <meta name="description" content="Veja por quanto os carros realmente fecham em leilão antes de dar o seu lance.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -4 44 40'%3E%3Crect x='-2' y='-4' width='44' height='40' rx='9' fill='%23121211'/%3E%3Cpath d='M4 19C9 10 19 6 36 8 35.500 19 28 26 18 26 10.500 26 6 24 4 19Z' fill='none' stroke='%23fff' stroke-width='2.800'/%3E%3Ccircle cx='21' cy='16.500' r='5.200' fill='none' stroke='%23FFD23F' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/sora.woff2" as="font" type="font/woff2" crossorigin>
@@ -486,7 +486,7 @@ td small{color:var(--mut);display:block}
 </head>
 <body>
 <header class="topo">
-  <a class="marca" href="#inicio" aria-label="Olho no Lote, início"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 19C7 9 18 4.5 38 6.5 37.500 19 29 27.500 17.500 27.500 9.500 27.500 4.500 24.500 2 19Z" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round"/><circle cx="21.500" cy="16.500" r="6.200" fill="none" stroke="var(--luz)" stroke-width="3"/><circle cx="21.500" cy="16.500" r="1.900" fill="var(--luz)"/></svg><b>Olho no Lote</b></a>
+  <a class="marca" href="#inicio" aria-label="Radar de Leilões PA/PI, início"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M2 19C7 9 18 4.5 38 6.5 37.500 19 29 27.500 17.500 27.500 9.500 27.500 4.500 24.500 2 19Z" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round"/><circle cx="21.500" cy="16.500" r="6.200" fill="none" stroke="var(--luz)" stroke-width="3"/><circle cx="21.500" cy="16.500" r="1.900" fill="var(--luz)"/></svg><b>Radar de Leilões PA/PI</b></a>
   <nav class="nav" role="tablist" aria-label="Seções">
     <button role="tab" data-t="inicio" aria-selected="true">Início</button>
     <button role="tab" data-t="lotes" aria-selected="false">Lotes</button>
@@ -514,8 +514,8 @@ td small{color:var(--mut);display:block}
   <div class="bloco"><h2>Próximos leilões</h2><div class="prox" id="prox"></div></div>
   <div class="bloco"><div class="vt-cab"><h2>Modelos com mais carros agora</h2><button class="lnk" data-t2="lotes">Ver todos os lotes</button></div><div class="tipos" id="vt-tipos"></div><div class="vtr" id="vtr"></div></div>
   <div class="bloco"><h2>Escolha pela marca</h2><p class="nota">Quantidade de carros abertos agora.</p><div class="marcas" id="marcas"></div></div>
-  <div class="bloco"><h2>O que os números mostram</h2><p class="nota">Calculado dos fechamentos que o Olho no Lote leu. Toque para ver de onde veio.</p><div class="sacs" id="sacs"></div></div>
-  <p class="nota"><a href="#como">Como o Olho no Lote funciona</a></p>
+  <div class="bloco"><h2>O que os números mostram</h2><p class="nota">Calculado dos fechamentos que o Radar de Leilões PA/PI leu. Toque para ver de onde veio.</p><div class="sacs" id="sacs"></div></div>
+  <p class="nota"><a href="#como">Como o Radar de Leilões PA/PI funciona</a></p>
 </section>
 
 <section id="s-lotes" hidden>
@@ -589,8 +589,8 @@ td small{color:var(--mut);display:block}
 </section>
 
 <section id="s-como" class="pag" hidden>
-  <h1>Como o Olho no Lote funciona</h1>
-  <p class="lead">O Olho no Lote lê os sites dos leiloeiros várias vezes por dia, junta os carros num lugar só, guarda por quanto cada um fechou e faz a conta que todo comprador faz no papel antes de dar lance.</p>
+  <h1>Como o Radar de Leilões PA/PI funciona</h1>
+  <p class="lead">O Radar de Leilões PA/PI lê os sites dos leiloeiros várias vezes por dia, junta os carros num lugar só, guarda por quanto cada um fechou e faz a conta que todo comprador faz no papel antes de dar lance.</p>
   <ol class="passos">
     <li><b>Junta os lotes</b><p>Fotos, ano, km, condição, pátio, data e lance de cada carro, todos no mesmo formato.</p></li>
     <li><b>Faz a conta</b><p>Comissão, taxas, documentação, frete e uma faixa de reforma. Busca a FIPE da versão e estima o lance final.</p></li>
@@ -631,7 +631,7 @@ td small{color:var(--mut);display:block}
 <div class="dica" id="dica" hidden></div>
 <script>
 const $=id=>document.getElementById(id);
-const SITES={sodre_santoro:'Sodré Santoro',freitas:'Freitas',copart:'Copart',vip:'VIP Leilões',sold:'Sold',palacio:'Palácio dos Leilões'};
+const SITES={sodre_santoro:'Sodré Santoro',freitas:'Freitas',copart:'Copart',vip:'VIP Leilões',sold:'Sold',palacio:'Palácio dos Leilões',leilo:'Leilo',norte:'Norte Leilões',coliseum:'Coliseum',pacto:'Pacto Leilões'};
 const COD={sodre_santoro:'sd',freitas:'fr',copart:'cp',vip:'vp',sold:'so',palacio:'pa'};
 const ST={aberto:'Lances abertos',ao_vivo:'Ao vivo agora',aguardando:'Aguardando data',encerrado:'Encerrado'};
 const COND={sem_sinistro:'Sem sinistro',pequena_monta:'Pequena monta',media_monta:'Média monta',sinistro:'Sinistro',apreendido:'Apreendido',a_classificar:'Sem classificação',grande_monta:'Grande monta'};
@@ -929,21 +929,21 @@ function abrir(l){
        <section data-p="fotos"><div class="g-foto" id="g-foto"></div><div class="miniaturas" id="g-min"></div></section>
        <section data-p="ficha"><h3>Ficha</h3><div class="ficha">${ficha.map(([a,b])=>`<div${largos.has(a)?' class="largo"':''}><span>${a}</span>${esc(b)}</div>`).join('')}</div>
          ${l.condicao==='apreendido'?'<p class="nota" style="margin-top:10px"><b>Carro apreendido pelo trânsito.</b> O leiloeiro não fala em sinistro, mas o carro costuma ficar muito tempo parado. Confira no edital quem paga débitos e multas, se há chave e se o motor foi testado.</p>':''}
-         ${l.site==='vip'&&l.condicao==='a_classificar'?`<p class="nota" style="margin-top:10px;color:var(--ruim)"><b>Confira no site antes de dar lance:</b> na VIP, sinistro, monta e incêndio aparecem nos campos Procedência e Observações da página do lote. ${l.origem?`Lá consta: “${esc(l.origem)}”, e isso não diz a condição.`:'O Olho no Lote ainda não leu a deste carro.'}${/conservad/i.test(l.origem||'')?' “Conservado” não garante que o carro está inteiro: olhe todas as fotos.':''}</p>`:''}
+         ${l.site==='vip'&&l.condicao==='a_classificar'?`<p class="nota" style="margin-top:10px;color:var(--ruim)"><b>Confira no site antes de dar lance:</b> na VIP, sinistro, monta e incêndio aparecem nos campos Procedência e Observações da página do lote. ${l.origem?`Lá consta: “${esc(l.origem)}”, e isso não diz a condição.`:'O Radar de Leilões PA/PI ainda não leu a deste carro.'}${/conservad/i.test(l.origem||'')?' “Conservado” não garante que o carro está inteiro: olhe todas as fotos.':''}</p>`:''}
          ${l.condicao==='sem_sinistro'?'<p class="nota" style="margin-top:10px"><b>Sem sinistro</b> quer dizer que o leiloeiro não registrou sinistro no documento. Não garante que o carro está inteiro: olhe as fotos.</p>':''}
          ${l.obs?`<p style="margin-top:10px"><b>Observações do leiloeiro:</b> ${esc(l.obs)}</p>`:''}
          <details class="det" style="margin-top:12px"><summary>Descrição, taxas e histórico</summary>
          ${l.descricao?`<p>${esc(l.descricao)}</p>`:''}${l.taxas?`<p><b>Taxas e condições:</b> ${esc(l.taxas)}</p>`:''}
          ${l.fipe_desc?`<p><b>FIPE usada:</b> ${esc(l.fipe_desc)}</p>`:''}${c.lance_provavel_fonte?`<p><b>Lance provável:</b> ${esc(c.lance_provavel_fonte)}</p>`:''}
          ${(l.historico_lance||[]).length>1?`<p><b>Lances vistos:</b> ${l.historico_lance.map(h=>`${h[0].slice(8,10)}/${h[0].slice(5,7)} ${h[0].slice(11,16)}, ${brl(h[1])}`).join('; ')}</p>`:''}
-         ${l.primeira_vez?`<p>No Olho no Lote desde ${esc(l.primeira_vez.split(' ')[0].split('-').reverse().join('/'))}.</p>`:''}</details></section>
+         ${l.primeira_vez?`<p>No Radar de Leilões PA/PI desde ${esc(l.primeira_vez.split(' ')[0].split('-').reverse().join('/'))}.</p>`:''}</details></section>
        <section data-p="parec"><h3>Fechamentos parecidos</h3>${parec}${l.grupo?`<p style="margin:12px 0 0"><a class="b" href="#historico?m=${encodeURIComponent(l.grupo)}">Ver o histórico do ${esc(modeloDe(l.grupo))}</a></p>`:''}</section>
      </div>
      <div class="g-dir">
        <section data-p="conta">${c.custo_total?`<div class="regua" id="regua"></div><h3 style="margin-top:22px">Quanto pagar</h3><div class="conta" id="conta"></div>`:l._so?`<p class="nota">Este carro fechou por <b>${brl(l.lance)}</b>, ${Math.round(100*l.lance/l.fipe)}% da FIPE. ${l._b===2?'As fotos e a ficha não ficaram guardadas. Veja na página do leiloeiro, no botão acima.':'Carregando a ficha…'}</p>`:'<p class="nota">Sem lance nem FIPE para montar a conta deste lote.</p>'}
        ${META.bot&&!off?`<div style="margin-top:14px"><h3>Preço-alvo</h3><p class="nota" style="margin-bottom:8px">Aviso no Telegram quando o lance passar desse valor, e lembrete antes do leilão se ainda estiver abaixo.</p>
          <div style="display:flex;gap:8px"><input type="number" id="alvo" step="500" value="${Math.round((c.lance_provavel||(valor(l)||0)*1.3)/500)*500}" aria-label="Preço-alvo em reais" style="max-width:180px"><a class="b" id="alvo-go" target="_blank" rel="noopener">Criar alerta</a></div></div>`
-         :(!META.bot&&!off?`<p class="nota" style="margin-top:12px">Seguir lote e preço-alvo no Telegram ficam disponíveis quando o bot do Olho no Lote for ligado.</p>`:'')}</section>
+         :(!META.bot&&!off?`<p class="nota" style="margin-top:12px">Seguir lote e preço-alvo no Telegram ficam disponíveis quando o bot do Radar de Leilões PA/PI for ligado.</p>`:'')}</section>
      </div>
    </div>`;
   foto();if(c.custo_total)calc();
