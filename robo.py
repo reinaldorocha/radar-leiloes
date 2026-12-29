@@ -101,7 +101,7 @@ def lote_base(**kw):
     base = dict(site="", id="", url="", titulo="", marca="", modelo="", versao="", ano_fab=None, ano_mod=None,
                 km=None, cor="", combustivel="", condicao="a_classificar", condicao_txt="", dano="", tipo_perda="",
                 lance=None, lance_tipo="", lance_inicial=None, valor_ref=None, status="", status_txt="",
-                data_leilao=None, local="", uf="", leilao="", comitente="", fotos=[], descricao="", taxas="")
+                data_leilao=None, local="", uf="", leilao="", comitente="", procedencia="", fotos=[], descricao="", taxas="")
     base.update(kw)
     fix = {"Bmw": "BMW", "Byd": "BYD", "Gm": "Chevrolet", "Vw": "Volkswagen", "Jac": "JAC", "Kia Motors": "Kia", "Gwm": "GWM", "Ram": "RAM"}
     if base["marca"] in fix:
@@ -1414,6 +1414,28 @@ ALERTAS = [
 ]
 
 
+PROCEDENCIAS = (
+    ("judicial", r"recuperacao judicial|massa falida|falencia|\bjudicial\b|\bvara\b|processo n"),
+    ("transito", r"detran|apreens|apreendid|\btransito\b|policia|\bprf\b|semob|strans|orgao de transito|leilao de veiculos apreendidos"),
+    ("seguradora", r"seguradora|\bseguros\b|sinistrad|recuperado de sinistro|porto seguro|tokio marine|azul seguros|allianz|zurich|mapfre|sulamerica|sompo|\bhdi\b|liberty"),
+    ("financiamento", r"financ|recuperad|retomad|consorcio|leasing|\bbanco\b|financeira|credito|\bitau\b|bradesco|santander|caixa economica|\bbv\b|banco pan|safra|daycoval|sicredi|sicoob|creditas|\bomni\b|banco do brasil|cred|fundo de investimento"),
+    ("patrimonio", r"patrimonio|\bfrota\b|locadora|renovacao|prefeitura|governo|secretaria|orgao publico|tribunal|ministerio|universidade|correios|petrobras|eletrobras|empresa|particular"),
+)
+
+
+def classificar_procedencia(l):
+    """Procedência do lote (filtro do painel), do texto que os sites dão:
+    origem/procedência do detalhe, comitente, nome do leilão e condição."""
+    if l.get("condicao") == "apreendido":
+        return "transito"
+    t = norm(" / ".join(str(l.get(k) or "") for k in
+                        ("origem", "comitente", "leilao", "condicao_txt", "descricao", "obs")))
+    for nome, rx in PROCEDENCIAS:
+        if re.search(rx, t):
+            return nome
+    return "nao_informado"
+
+
 def aplica_ext(l):
     """Junta ao lote o que só a página de detalhe informa e revisa condição e alertas com esse texto."""
     e = l.get("_ext") or {}
@@ -1457,6 +1479,7 @@ def aplica_ext(l):
         l["alertas"].insert(0, "Carro batido")
     if l.get("chave") is False and "Sem chave" not in l["alertas"]:
         l["alertas"].append("Sem chave")
+    l["procedencia"] = classificar_procedencia(l)
 
 
 SO_MOTO = re.compile(r"^(?:yamaha|bajaj|jtz|haojue|shineray|traxx|wuyang|dafra|kawasaki|harley|triumph|royal|kasinski|sundown|voltz|avelloz|ducati|ktm|zontes|sr|muuv)\b|"
@@ -1748,7 +1771,7 @@ def gerar_saidas(db, vend, bot_user=""):
     (docs / "mercado.json").write_text(json.dumps({"atualizado": HOJE, "f": vend.fechamentos()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     cols = ["site", "status", "data_leilao", "titulo", "versao", "ano_fab", "ano_mod", "km", "condicao_txt", "dano",
             "lance", "lance_tipo", "lance_inicial", "valor_ref", "fipe", "custo_total", "margem", "local", "uf",
-            "comitente", "favorito", "primeira_vez", "url"]
+            "comitente", "procedencia", "leilao", "favorito", "primeira_vez", "url"]
     with open(docs / "lotes.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore", delimiter=";")
         w.writeheader()
