@@ -526,6 +526,8 @@ td small{color:var(--mut);display:block}
       <div class="fg"><span id="r-st">Situação</span><button class="onde" id="b-st" data-pop="st" aria-labelledby="r-st b-st" aria-expanded="false"><span></span><span aria-hidden="true">▾</span></button></div>
       <div class="fg"><span id="r-cond">Condição</span><button class="onde" id="b-cond" data-pop="cond" aria-labelledby="r-cond b-cond" aria-expanded="false"><span></span><span aria-hidden="true">▾</span></button></div>
       <div class="fg"><span id="r-site">Leiloeiro</span><button class="onde" id="b-site" data-pop="site" aria-labelledby="r-site b-site" aria-expanded="false"><span></span><span aria-hidden="true">▾</span></button></div>
+      <div class="fg"><span id="r-proc">Procedência</span><button class="onde" id="b-proc" data-pop="proc" aria-labelledby="r-proc b-proc" aria-expanded="false"><span></span><span aria-hidden="true">▾</span></button></div>
+      <div class="fg"><span id="r-leilao">Leilão</span><button class="onde" id="b-leilao" data-pop="leilao" aria-labelledby="r-leilao b-leilao" aria-expanded="false"><span></span><span aria-hidden="true">▾</span></button></div>
       <div class="dupla"><div class="fg"><span id="r-onde">Onde está</span><button class="onde" id="onde" data-pop="onde" aria-labelledby="r-onde onde" aria-expanded="false"><span id="pt-resumo">Brasil</span><span aria-hidden="true">▾</span></button></div><div class="fg"><span id="r-ano">Ano-modelo</span><button class="onde" id="b-ano" data-pop="ano" aria-labelledby="r-ano b-ano" aria-expanded="false"><span></span><span aria-hidden="true">▾</span></button></div></div>
       <div class="dupla"><div class="fg"><span id="r-max">Lance até</span><button class="onde" id="b-max" data-pop="max" aria-labelledby="r-max b-max" aria-expanded="false"><span></span><span aria-hidden="true">▾</span></button></div><div class="fg"><span id="r-mmin">Margem mínima</span><button class="onde" id="b-mmin" data-pop="mmin" aria-labelledby="r-mmin b-mmin" aria-expanded="false"><span></span><span aria-hidden="true">▾</span></button></div></div>
       <div class="ligas">
@@ -607,13 +609,6 @@ td small{color:var(--mut);display:block}
   </div>
   <h2>Leiloeiros acompanhados</h2>
   <ul class="fontes" id="fontes"></ul>
-  <h2>Planos</h2>
-  <p class="lead">Proposta em validação. Nada é cobrado hoje.</p>
-  <div class="planos">
-    <div class="plano"><h3>Olhar</h3><div class="preco">Grátis</div><ul><li>Todos os lotes e filtros</li><li>Agenda</li><li>Calculadora com valores padrão</li></ul></div>
-    <div class="plano dest"><h3>Comprar</h3><div class="preco">R$ 49 <small>por mês</small></div><ul><li>Histórico completo por modelo</li><li>Lance provável e margem em todos os lotes</li><li>Alertas no Telegram sem limite</li><li>Planilha dos lotes para Excel</li></ul></div>
-    <div class="plano"><h3>Revenda</h3><div class="preco">R$ 149 <small>por mês</small></div><ul><li>Tudo do Comprar</li><li>Até 5 pessoas da loja</li><li>Relatório semanal de mercado por modelo</li><li>Créditos para consulta de placa e débitos</li></ul></div>
-  </div>
   <p class="nota" style="margin-top:20px">Os valores são estimativas, não orçamento. Confira edital, condições de venda e débitos de cada lote no site do leiloeiro antes de dar lance.</p>
   <p class="nota" style="margin-top:8px"><a href="marca.html">Guia de marca</a></p>
 </section>
@@ -708,7 +703,7 @@ function linha(l){
       <h3 class="tit">${esc(l.titulo)}</h3>${l.versao?`<div class="ver">${esc(l.versao)}</div>`:''}
       <div class="fatos">${fatos}</div>
       <div class="quando">${off?esc(fimTxt(l)):`<b>${esc(w.txt)}</b>${w.rel?` <span>${w.rel}</span>`:''}`}</div>
-      <div class="tags">${condTag(l.condicao)}<span class="st ${l.status}">${sit(l)}</span>${alertas(l)}${l.anterior&&l.anterior.valor&&!off?`<span class="st">Já teve lance de ${mil(l.anterior.valor)} em ${dmy(l.anterior.data).slice(0,5)}</span>`:''}${ehMeu(l)?'<span class="meu">Seu modelo</span>':''}</div>
+      <div class="tags">${condTag(l.condicao)}${l.procedencia&&l.procedencia!=='nao_informado'?`<span class="st">${PROC[l.procedencia]}</span>`:''}<span class="st ${l.status}">${sit(l)}</span>${alertas(l)}${l.anterior&&l.anterior.valor&&!off?`<span class="st">Já teve lance de ${mil(l.anterior.valor)} em ${dmy(l.anterior.data).slice(0,5)}</span>`:''}${ehMeu(l)?'<span class="meu">Seu modelo</span>':''}</div>
     </div>
     <div class="valores">
       <div><div class="lab">${labLance(l)}</div><div class="lance">${v?brl(v):'A definir'}</div></div>
@@ -723,10 +718,11 @@ function linha(l){
 /* ===== filtros dos lotes: ficam guardados até a pessoa limpar ===== */
 const CAMPOS=['q','max','mmin','anoMin','anoMax','ord'],LIGAS=['meusm','meus','foto'],PADRAO={ord:'margem'};
 /* filtros de escolha múltipla: vazio quer dizer todos */
-const MULTI={marca:'Marca',tipo:'Tipo de carro',st:'Situação',cond:'Condição',site:'Leiloeiro',ano:'Ano-modelo'},PADM={st:['aberto','aguardando']};
+const MULTI={marca:'Marca',tipo:'Tipo de carro',st:'Situação',cond:'Condição',site:'Leiloeiro',proc:'Procedência',leilao:'Leilão',ano:'Ano-modelo'},PADM={st:['aberto','aguardando']};
+const PROC={financiamento:'Recuperado de financiamento',transito:'Apreensão de trânsito',patrimonio:'Patrimônio / frota',seguradora:'Seguradora / sinistro',judicial:'Judicial',nao_informado:'Não informado'};
 const NST={aberto:'Com lances abertos',aguardando:'Aguardando data',encerrado:'Encerrados'},TIPOS=['SUV','Hatch','Sedã','Picape','Utilitário','Perua e minivan','Outros'];
-const deL={marca:l=>l.grupo?marcaDe(l.grupo):'Outras',tipo:l=>l.tipo||'Outros',st:l=>l.status==='encerrado'||l.status==='aguardando'?l.status:'aberto',cond:l=>l.condicao,site:l=>l.site,ano:l=>+(l.ano_mod||l.ano_fab||0)};
-const nomeM={marca:v=>v,tipo:v=>v,st:v=>NST[v],cond:v=>COND[v]||v,site:v=>SITES[v]||v,ano:v=>String(v)};
+const deL={marca:l=>l.grupo?marcaDe(l.grupo):'Outras',tipo:l=>l.tipo||'Outros',st:l=>l.status==='encerrado'||l.status==='aguardando'?l.status:'aberto',cond:l=>l.condicao,site:l=>l.site,proc:l=>l.procedencia||'nao_informado',leilao:l=>l.site+'|'+(l.data_leilao||'').slice(0,10)+'|'+(l.leilao||''),ano:l=>+(l.ano_mod||l.ano_fab||0)};
+const nomeM={marca:v=>v,tipo:v=>v,st:v=>NST[v],cond:v=>COND[v]||v,site:v=>SITES[v]||v,proc:v=>PROC[v]||v,leilao:v=>{const[s,d,n]=v.split('|');const rot=(SITES[s]||s)+(d?' · '+d.slice(8,10)+'/'+d.slice(5,7):'')+(n?' · '+n:'');return rot.length>64?rot.slice(0,63)+'…':rot},ano:v=>String(v)};
 const MS={},CONT={};Object.keys(MULTI).forEach(k=>MS[k]=new Set(prefJ('ms_'+k,PADM[k]||[])));
 const mPadrao=k=>{const p=PADM[k]||[];return MS[k].size===p.length&&p.every(x=>MS[k].has(x))};
 const guardaM=k=>pref('ms_'+k,JSON.stringify([...MS[k]]));
@@ -849,14 +845,14 @@ const sil=t=>SIL[t]?`<svg viewBox="0 0 30 15" aria-hidden="true"><path d="${SIL[
 /* a logo aparece quando existe um arquivo com o nome da marca em docs/marcas */
 const LOGOS={},slug=m=>norm(m).replace(/[^a-z0-9]+/g,'-');
 const moeda=m=>LOGOS[slug(m)]?`<i class="lg"><img src="marcas/${LOGOS[slug(m)]}" alt=""></i>`:'';
-const opsM=k=>k==='st'?Object.keys(NST):k==='cond'?Object.keys(COND).filter(c=>D.some(l=>l.condicao===c)):k==='site'?Object.keys(SITES).filter(x=>D.some(l=>l.site===x)):k==='tipo'?TIPOS:[...new Set(D.filter(l=>l.status!=='encerrado'||MS.marca.has(deL.marca(l))).map(deL.marca))];
+const opsM=k=>k==='proc'?Object.keys(PROC).filter(x=>D.some(l=>deL.proc(l)===x)):k==='leilao'?[...new Set(D.map(deL.leilao))].sort((a,b)=>(a.split('|')[1]||'9999').localeCompare(b.split('|')[1]||'9999')):k==='st'?Object.keys(NST):k==='cond'?Object.keys(COND).filter(c=>D.some(l=>l.condicao===c)):k==='site'?Object.keys(SITES).filter(x=>D.some(l=>l.site===x)):k==='tipo'?TIPOS:[...new Set(D.filter(l=>l.status!=='encerrado'||MS.marca.has(deL.marca(l))).map(deL.marca))];
 function pintaMulti(){
   const k=POP,c=CONT[k]||{},q=norm($('pm-busca').value.trim()),foco=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.mv:'';
-  $('pm-busca').hidden=k!=='marca';$('pm-limpar').hidden=!MS[k].size;$('pm-limpar').textContent=k==='marca'||k==='st'||k==='cond'?'Todas':'Todos';
+  $('pm-busca').hidden=k!=='marca'&&k!=='leilao';$('pm-busca').placeholder=k==='leilao'?'Buscar leilão':'Buscar marca';$('pm-limpar').hidden=!MS[k].size;$('pm-limpar').textContent=k==='marca'||k==='st'||k==='cond'?'Todas':'Todos';
   const ops=opsM(k);
   if(k==='marca'){ops.sort((a,b)=>(a==='Outras')-(b==='Outras')||(c[b]||0)-(c[a]||0)||a.localeCompare(b));
     $('pm-lista').innerHTML=`<div class="marcas">${ops.filter(m=>!q||norm(m).includes(q)).map(m=>`<button class="mca ${c[m]?'':'zero'}" data-mv="${esc(m)}" aria-pressed="${MS.marca.has(m)}">${moeda(m)}${esc(m)}<small>${int(c[m]||0)}</small></button>`).join('')||'<p class="nota">Nenhuma marca com esse nome.</p>'}</div>`}
-  else $('pm-lista').innerHTML=ops.map(v=>`<label class="op ${c[v]?'':'zero'}"><input type="checkbox" data-mv="${esc(v)}" ${MS[k].has(v)?'checked':''}>${k==='tipo'?`<span class="op-t">${sil(v)}</span>`:''}${k==='cond'?condTag(v):esc(nomeM[k](v))}<span class="n">${int(c[v]||0)}</span></label>`).join('');
+  else $('pm-lista').innerHTML=ops.filter(v=>!q||norm(nomeM[k](v)).includes(q)).map(v=>`<label class="op ${c[v]?'':'zero'}"><input type="checkbox" data-mv="${esc(v)}" ${MS[k].has(v)?'checked':''}>${k==='tipo'?`<span class="op-t">${sil(v)}</span>`:''}${k==='cond'?condTag(v):esc(nomeM[k](v))}<span class="n">${int(c[v]||0)}</span></label>`).join('');
   if(foco){const e=[...$('pm-lista').querySelectorAll('[data-mv]')].find(x=>x.dataset.mv===foco);if(e)e.focus({preventScroll:true})}
 }
 function pintaAnos(){
