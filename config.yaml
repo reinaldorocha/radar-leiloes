@@ -6,7 +6,7 @@ marca: "Radar de Leilões PA/PI"
 # Leilo (Benevides/PA) coleta lotes; Norte/Coliseum/Pacto são monitores de
 # agenda por enquanto; Érico Soares entra pela VIP (DETRAN-PI).
 ufs: [PA, PI]
-leilo_paginas: 6
+leilo_paginas: 10   # Leilo: páginas da lista nacional varridas atrás de lote PA/PI
 vip_paginas_por_uf: 20   # VIP: páginas por estado (PA e PI) até o fim da lista
 
 # ===== RADAR DE LEILÕES — CRITÉRIOS =====
