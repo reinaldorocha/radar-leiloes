@@ -780,7 +780,10 @@ def coletar_vip(ctx, db):
     page.on("request", on_req)
     scratch = ctx.new_page()
     brutos, vistos = [], set()
-    # a lista vem por data, 12 por página: cada rodada lê as 2 primeiras páginas e avança um trecho do resto, até dar a volta
+    # radar PA/PI: busca por UF até o fim da lista de cada estado (a busca
+    # nacional em rodízio deixava lote de PA/PI para trás por muitas rodadas).
+    # Sem UFs no config, volta ao rodízio nacional de páginas.
+    ufs = CFG.get("ufs") or []
     est = json.loads(ESTADO_PATH.read_text()) if ESTADO_PATH.exists() else {}
     ini = max(3, est.get("vip_pagina", 3))
     paginas = [1, 2] + list(range(ini, ini + CFG.get("vip_paginas", 8)))
@@ -796,32 +799,42 @@ def coletar_vip(ctx, db):
     else:
         hdr = {k: v for k, v in cap["headers"].items() if k.lower() in ("content-type", "x-requested-with", "requestverificationtoken")}
         corpo = re.sub(r"Filtro\.ValorAte=[^&]*", f"Filtro.ValorAte={int(CFG.get('lance_max', 40000))}", cap["body"])
-    for pnum in paginas:
-        r = page.evaluate(JS_FETCH, [f"/pesquisa?SortOrder=DataInicio&pageNumber={pnum}&handler=pesquisar",
-                                     {"method": "POST", "headers": hdr, "body": corpo}, "html"])
-        if r["status"] == 429:
-            print(f"[vip] site pediu pra ir mais devagar (429) na pág {pnum}, paro a VIP nesta rodada")
-            bloqueado = True
+    buscas = [(uf, list(range(1, CFG.get("vip_paginas_por_uf", 20) + 1))) for uf in ufs] or [(None, paginas)]
+    for uf_busca, paginas_busca in buscas:
+        corpo_busca = corpo
+        if uf_busca:
+            corpo_busca = (re.sub(r"Filtro\.LocalEstadoId=[^&]*", f"Filtro.LocalEstadoId={uf_busca}", corpo)
+                           if "Filtro.LocalEstadoId=" in corpo else corpo + f"&Filtro.LocalEstadoId={uf_busca}")
+        fim_busca = False
+        for pnum in paginas_busca:
+            r = page.evaluate(JS_FETCH, [f"/pesquisa?SortOrder=DataInicio&pageNumber={pnum}&handler=pesquisar",
+                                     {"method": "POST", "headers": hdr, "body": corpo_busca}, "html"])
+            if r["status"] == 429:
+                print(f"[vip] site pediu pra ir mais devagar (429) em {uf_busca or 'nacional'} pág {pnum}, paro a VIP nesta rodada")
+                bloqueado = True
+                break
+            if r["status"] != 200:
+                print(f"[vip] {uf_busca or 'nacional'} pág {pnum}: HTTP {r['status']}")
+                break
+            scratch.set_content(f"<base href='https://www.vipleiloes.com.br/'>{r['txt']}", wait_until="domcontentloaded")
+            novos_pg = [c for c in scratch.evaluate(JS_VIP) if c["href"] and c["href"] not in vistos]
+            if not novos_pg:
+                fim_busca = True
+                break
+            for c in novos_pg:
+                vistos.add(c["href"])
+                brutos.append(c)
+            lida = max(lida, pnum)
+            page.wait_for_timeout(CFG.get("vip_pausa_ms", 9000))
+        print(f"[vip] {uf_busca or 'nacional'}: até a pág {pnum}" + (", fim da lista" if fim_busca else ""))
+        fim = fim_busca if uf_busca else (fim_busca and pnum > 2)
+        if bloqueado:
             break
-        if r["status"] != 200:
-            print(f"[vip] pág {pnum}: HTTP {r['status']}")
-            break
-        scratch.set_content(f"<base href='https://www.vipleiloes.com.br/'>{r['txt']}", wait_until="domcontentloaded")
-        novos_pg = [c for c in scratch.evaluate(JS_VIP) if c["href"] and c["href"] not in vistos]
-        if not novos_pg:
-            fim = pnum > 2
-            break
-        for c in novos_pg:
-            vistos.add(c["href"])
-            brutos.append(c)
-        lida = max(lida, pnum)
-        page.wait_for_timeout(CFG.get("vip_pausa_ms", 9000))
-    if paginas:
+    if paginas and not ufs:
         est["vip_pagina"] = 3 if fim else lida + 1
         est.pop("vip_classe", None)
         ESTADO_PATH.write_text(json.dumps(est))
-        print(f"[vip] páginas 1-2 e {ini}-{lida}" + (", cheguei ao fim da lista, recomeço na próxima" if fim else ""))
-    if not (fim and ini == 3):
+    if not fim:
         PARCIAIS.add("vip")
     scratch.close()
     print(f"[vip] {len(brutos)} lotes brutos")

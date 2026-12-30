@@ -7,6 +7,7 @@ marca: "Radar de Leilões PA/PI"
 # agenda por enquanto; Érico Soares entra pela VIP (DETRAN-PI).
 ufs: [PA, PI]
 leilo_paginas: 6
+vip_paginas_por_uf: 20   # VIP: páginas por estado (PA e PI) até o fim da lista
 
 # ===== RADAR DE LEILÕES — CRITÉRIOS =====
 # Edite à vontade: o robô relê este arquivo a cada execução.
